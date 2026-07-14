@@ -1,0 +1,142 @@
+{
+  "theme_and_identity": {
+    "theme_mode": "System-aware with Dark/Light toggle. Defaults to Dark Mode for the AI/tech aesthetic, with a meticulously crafted Light Mode for standard admin tasks.",
+    "primary_aesthetic": "Restrained Glassmorphism (2026 Crystal Variant) mapped over Modular F-pattern Dashboards.",
+    "emotional_archetype": "Authority, Clarity, Truth (Swiss High-Contrast) + Future AI (Electric Indigo accents)."
+  },
+  "typography": {
+    "headings": {
+      "family": "Cabinet Grotesk, sans-serif",
+      "weights": ["500", "700", "900"],
+      "rules": "NEVER use Inter for headings. Use tight tracking (`tracking-tight` or `tracking-tighter`). Left-align by default."
+    },
+    "body": {
+      "family": "Satoshi, sans-serif",
+      "weights": ["400", "500"],
+      "rules": "Loose line height (`leading-relaxed`). Excellent legibility for dense tables."
+    },
+    "data_and_mono": {
+      "family": "JetBrains Mono, monospace",
+      "rules": "MANDATORY for all numerical stats, IDs, AI confidence scores, and time-stamps to ensure vertical alignment of digits."
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl font-black tracking-tighter",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight",
+      "h3": "text-xl font-bold",
+      "stats": "text-3xl sm:text-4xl font-mono font-bold tracking-tight",
+      "body": "text-sm sm:text-base",
+      "labels": "text-xs font-bold uppercase tracking-[0.2em]"
+    }
+  },
+  "colors": {
+    "light_mode": {
+      "background": "#F8FAFC",
+      "surface_solid": "#FFFFFF",
+      "surface_glass": "rgba(255, 255, 255, 0.7)",
+      "text_primary": "#0F172A",
+      "text_secondary": "#64748B",
+      "border": "rgba(15, 23, 42, 0.08)"
+    },
+    "dark_mode": {
+      "background": "#0B0F19",
+      "surface_solid": "#111827",
+      "surface_glass": "rgba(17, 24, 39, 0.6)",
+      "text_primary": "#F8FAFC",
+      "text_secondary": "#94A3B8",
+      "border": "rgba(255, 255, 255, 0.1)"
+    },
+    "brand": {
+      "primary": "#4F46E5",
+      "primary_hover": "#6366F1",
+      "accent_cyan": "#0EA5E9",
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "danger": "#EF4444"
+    },
+    "rules": "Never use pure #000000 or #FFFFFF for backgrounds. Always use the Slate/Indigo tinted neutrals above. Ensure minimum 4.5:1 contrast for text."
+  },
+  "surfaces_and_glassmorphism": {
+    "glassmorphism_rules": {
+      "usage": "Use selectively. DO NOT use on data-dense tables or charts. Use on Navbars, Sidebar overlays, Floating widgets, Login panels, and Modals.",
+      "light_css": "bg-white/70 backdrop-blur-xl backdrop-saturate-150 border border-black/5 shadow-[0_8px_32px_rgba(0,0,0,0.04)]",
+      "dark_css": "bg-slate-900/60 backdrop-blur-xl backdrop-saturate-150 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
+    },
+    "solid_cards": {
+      "usage": "For Charts, Data Tables, and Settings forms.",
+      "light_css": "bg-white border border-slate-200 shadow-sm rounded-xl",
+      "dark_css": "bg-slate-800 border border-slate-700 shadow-sm rounded-xl"
+    },
+    "ai_camera_panel": {
+      "usage": "The live feed panel in the Teacher Dashboard.",
+      "css": "relative overflow-hidden rounded-2xl border-2 border-indigo-500/30 shadow-[0_0_40px_rgba(79,70,229,0.15)] ring-1 ring-white/10"
+    }
+  },
+  "layouts": {
+    "app_structure": "Left-sidebar navigation (collapsible 240px to 80px) + Main Content Area + Optional Right-side Context Panel (for live AI stats or quick actions).",
+    "dashboard_grid": "Use High-Density Bento Grids (`grid-cols-1 md:grid-cols-3 lg:grid-cols-4`). Gap strategy: Tight (`gap-4` or `gap-6`). Never leave jagged bottoms; use `h-full`.",
+    "spacing": "Generous internal padding for cards (`p-6` or `p-8`). Section gaps should be `gap-8` or `gap-12`.",
+    "login_page": "Split screen layout: 40% left panel (Glassmorphism form floating over an abstract tech background) / 60% right panel (Full bleed image of modern university architecture with an indigo tint overlay)."
+  },
+  "components": {
+    "navigation": "Shadcn based Sidebar. Must have active states with subtle indigo left-border and light indigo background. Use `lucide-react` for icons.",
+    "buttons": "Pill-shaped or slightly rounded (`rounded-lg`). Primary buttons must use the `primary` color with a subtle inner glow (1px top inner shadow). ALWAYS add hover transitions (`hover:-translate-y-[1px] hover:shadow-lg transition-all`).",
+    "tabs": "Role-select tabs (Admin/Teacher/Student) on Login Page MUST use Shadcn Tabs, styled as a segmented control with a glassmorphic wrapper.",
+    "tables": "Shadcn tables. Left-aligned text. Striped rows on hover (`hover:bg-slate-50` light / `hover:bg-slate-800/50` dark). Use monospace for ID and Date columns.",
+    "charts": "Recharts (via Shadcn Chart components). Use monochrome brand colors + subtle cyan. No heavy gradients on lines. Ensure lines are crisp. Render charts on SOLID backgrounds, not glass.",
+    "toasts": "Use `sonner` for all notifications. Position: Bottom-Right. Theme: Matches system.",
+    "badges": "For attendance status (Present, Absent, Late). Use soft backgrounds with bold text (e.g., `bg-green-500/10 text-green-500`).",
+    "ai_camera_overlay": "HTML5 `<video>` element with an absolute positioned `<canvas>` over it. Draw bounding boxes in `accent_cyan` (#0EA5E9) with confidence scores in small JetBrains Mono text."
+  },
+  "motion_and_interaction": {
+    "hover_states": "All interactive elements must shift visually. Use `transition-all duration-200 ease-in-out`.",
+    "page_transitions": "Framer motion page entrances. Staggered fade-up for dashboard cards (`y: 20, opacity: 0` to `y: 0, opacity: 1`).",
+    "ai_recognition_feedback": "When a student is recognized, flash a subtle success border on their list item, and play a micro-animation (scale up 1.02 then back to 1).",
+    "loading": "No default spinners. Use pulse skeletons for tables/cards, and a stylized animated face-scanning reticle for the AI camera loading state.",
+    "accessibility": "Respect `prefers-reduced-motion`."
+  },
+  "images": {
+    "login_background_architecture": {
+      "url": "https://images.pexels.com/photos/31656148/pexels-photo-31656148.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Modern university campus architecture. Use for the right half of the split-screen login page. Overlay with bg-indigo-900/30 to match brand."
+    },
+    "login_background_abstract": {
+      "url": "https://images.unsplash.com/photo-1736843640242-f29cc14bb70e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGJsdWUlMjBnbGFzcyUyMHRlY2hub2xvZ3klMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc4NDA0NjA0OHww&ixlib=rb-4.1.0&q=85",
+      "description": "Abstract blue glass. Use as the underlying background for the Left Panel (Form side) on the login page, heavily blurred."
+    },
+    "avatars": [
+      {
+        "url": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBzdHVkZW50JTIwcG9ydHJhaXQlMjBoZWFkc2hvdHxlbnwwfHx8fDE3ODQwNDYwNDd8MA&ixlib=rb-4.1.0&q=85",
+        "role": "Teacher/Admin"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjBzdHVkZW50JTIwcG9ydHJhaXQlMjBoZWFkc2hvdHxlbnwwfHx8fDE3ODQwNDYwNDd8MA&ixlib=rb-4.1.0&q=85",
+        "role": "Student 1"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBzdHVkZW50JTIwcG9ydHJhaXQlMjBoZWFkc2hvdHxlbnwwfHx8fDE3ODQwNDYwNDd8MA&ixlib=rb-4.1.0&q=85",
+        "role": "Student 2"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install required dependencies: `yarn add lucide-react framer-motion sonner recharts face-api.js`.",
+    "Add fonts via Google Fonts in `index.html`: Cabinet Grotesk (from Fontshare or substitute with standard Google fonts if unavailable like Outfit), Satoshi, and JetBrains Mono.",
+    "Implement the Layout component with a collapsible Sidebar using glassmorphism styling.",
+    "For the login page, create a beautiful split-screen design. Ensure the role selector is prominent.",
+    "Build Shadcn-based CRUD tables with search, filtering, and pagination for managing entities.",
+    "Integrate `face-api.js` for the Teacher AI camera view. The video and canvas MUST overlap exactly. Render clear bounding boxes.",
+    "Ensure the dashboard uses standard `Recharts` graphs to visualize attendance metrics. No confusing chart types; stick to bar, line, and donut.",
+    "Add Dark/Light mode toggle in the sidebar or top nav.",
+    "Add `data-testid` to all forms, buttons, and critical UI elements."
+  ],
+  "universal_guidelines_for_main_agent": [
+    "Do not converge toward generic 'AI slop' aesthetics. Execute the Restrained Glassmorphism with precision.",
+    "Never apply universal transitions like `transition: all` as they break transforms. Apply transitions to specific properties.",
+    "Never center-align the main app container in CSS. Left-align content for natural reading flow.",
+    "Create depth through layered z-index hierarchy and accurate shadow implementations.",
+    "Always explicitly set text color on hover states (`hover:bg-slate-900 hover:text-white`).",
+    "Avoid using emoji characters for icons. ALWAYS use the designated icon library (`lucide-react`).",
+    "Never use placeholder URLs. Use the provided image URLs.",
+    "Toasts MUST use `sonner`. Ensure they are imported and configured at the root layout."
+  ]
+}
