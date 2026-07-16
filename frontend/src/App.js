@@ -1,55 +1,66 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Toaster } from "sonner";
+import { AuthProvider, useAuth } from "@/lib/auth";
+import { ThemeProvider } from "@/lib/theme";
+import Login from "@/pages/Login";
+import Layout from "@/pages/Layout";
+import AdminDashboard from "@/pages/AdminDashboard";
+import TeacherDashboard from "@/pages/TeacherDashboard";
+import StudentDashboard from "@/pages/StudentDashboard";
+import Students from "@/pages/Students";
+import Teachers from "@/pages/Teachers";
+import Subjects from "@/pages/Subjects";
+import Attendance from "@/pages/AttendancePage";
+import Reports from "@/pages/Reports";
+import AttendanceSession from "@/pages/AttendanceSession";
+import StudentRegister from "@/pages/StudentRegister";
+import Profile from "@/pages/Profile";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+function ProtectedRoute({ children, allow }) {
+  const { user, loading } = useAuth();
+  if (loading) return <div className="min-h-screen flex items-center justify-center text-muted-foreground">Loading…</div>;
+  if (!user) return <Navigate to="/login" replace />;
+  if (allow && !allow.includes(user.role)) return <Navigate to="/" replace />;
+  return children;
+}
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+function HomeRedirect() {
+  const { user, loading } = useAuth();
+  if (loading) return <div className="min-h-screen flex items-center justify-center text-muted-foreground">Loading…</div>;
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role === "admin") return <Navigate to="/admin" replace />;
+  if (user.role === "teacher") return <Navigate to="/teacher" replace />;
+  return <Navigate to="/student" replace />;
+}
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <Toaster position="bottom-right" richColors closeButton />
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/" element={<HomeRedirect />} />
+
+            <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+              <Route path="/admin" element={<ProtectedRoute allow={["admin"]}><AdminDashboard /></ProtectedRoute>} />
+              <Route path="/teacher" element={<ProtectedRoute allow={["teacher", "admin"]}><TeacherDashboard /></ProtectedRoute>} />
+              <Route path="/student" element={<ProtectedRoute allow={["student"]}><StudentDashboard /></ProtectedRoute>} />
+              <Route path="/students" element={<ProtectedRoute allow={["admin", "teacher"]}><Students /></ProtectedRoute>} />
+              <Route path="/students/register" element={<ProtectedRoute allow={["admin", "teacher"]}><StudentRegister /></ProtectedRoute>} />
+              <Route path="/teachers" element={<ProtectedRoute allow={["admin"]}><Teachers /></ProtectedRoute>} />
+              <Route path="/subjects" element={<ProtectedRoute allow={["admin", "teacher"]}><Subjects /></ProtectedRoute>} />
+              <Route path="/attendance" element={<ProtectedRoute><Attendance /></ProtectedRoute>} />
+              <Route path="/reports" element={<ProtectedRoute allow={["admin", "teacher"]}><Reports /></ProtectedRoute>} />
+              <Route path="/session" element={<ProtectedRoute allow={["teacher", "admin"]}><AttendanceSession /></ProtectedRoute>} />
+              <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 
